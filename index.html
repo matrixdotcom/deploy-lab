@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deployment Lab v1</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      margin: 0;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+    .card {
+      padding: 2rem 3rem;
+      border-radius: 12px;
+      background: #1e293b;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">v1.0.0 — Live</span>
+    <h1>Deployment Lab</h1>
+    <p id="status">First deployment is online.</p>
+    <button onclick="document.getElementById('status').textContent = 'Client-side JS working at ' + new Date().toLocaleTimeString()">
+      Test JS
+    </button>
+  </div>
+</body>
+</html>
