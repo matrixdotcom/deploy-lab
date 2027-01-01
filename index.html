@@ -3,134 +3,92 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deployment Lab v1.2</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-text: #0f172a;
-    }
-
-    body.light {
-      --bg: #f1f5f9;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0284c7;
-      --accent-text: #ffffff;
-    }
-
-    body {
-      font-family: system-ui, sans-serif;
-      display: grid;
-      place-items: center;
-      min-height: 100vh;
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      transition: background 0.25s ease, color 0.25s ease;
-    }
-
-    .card {
-      padding: 2rem 3rem;
-      border-radius: 14px;
-      background: var(--card-bg);
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-      max-width: 380px;
-      width: 90%;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    p {
-      color: var(--muted);
-    }
-
-    .actions {
-      display: flex;
-      gap: 0.75rem;
-      justify-content: center;
-      margin-top: 1.5rem;
-      flex-wrap: wrap;
-    }
-
-    button {
-      border: none;
-      border-radius: 8px;
-      padding: 0.6rem 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    button.secondary {
-      background: transparent;
-      color: var(--text);
-      border: 1px solid var(--muted);
-    }
-
-    #count-display {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin-top: 1rem;
-      color: var(--text);
-    }
-  </style>
+  <title>AURA Studio — Everyday Accessories</title>
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="card">
-    <span class="badge">v1.2.0 — Feature Branch</span>
-    <h1>Deployment Lab</h1>
-    <p id="status">Now with theme persistence &amp; a live counter.</p>
-    <div id="count-display">Clicks: <span id="count">0</span></div>
-
-    <div class="actions">
-      <button id="click-btn">Test Click (+1)</button>
-      <button id="theme-btn" class="secondary">Toggle Theme</button>
+  <header class="navbar">
+    <a href="#" class="logo">AURA<span>.</span></a>
+    <nav class="nav-links">
+      <a href="#catalog">Shop</a>
+      <a href="#features">Why AURA</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="theme-toggle" class="icon-btn" aria-label="Toggle theme">Theme</button>
+      <button id="cart-toggle" class="cart-btn">
+        Bag <span id="cart-count" class="badge">0</span>
+      </button>
     </div>
-  </div>
+  </header>
 
-  <script>
-    const body = document.body;
-    const countEl = document.getElementById("count");
-    const statusEl = document.getElementById("status");
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <p class="eyebrow">v2.0.0 — New Collection</p>
+        <h1>Minimal accessories built for daily wear.</h1>
+        <p class="hero-sub">Timeless watches, polarized eyewear, leather essentials, and everyday jewelry—crafted to last.</p>
+        <a href="#catalog" class="btn-primary">Explore Collection</a>
+      </div>
+    </section>
 
-    // 1. Load saved theme
-    if (localStorage.getItem("theme") === "light") {
-      body.classList.add("light");
-    }
+    <section id="catalog" class="container">
+      <div class="catalog-header">
+        <h2>Shop Accessories</h2>
+        <div class="controls">
+          <input type="search" id="search-input" placeholder="Search watches, bags..." aria-label="Search products" />
+          <div class="filters" id="category-filters">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="watches">Watches</button>
+            <button class="filter-btn" data-category="eyewear">Eyewear</button>
+            <button class="filter-btn" data-category="bags">Bags</button>
+            <button class="filter-btn" data-category="jewelry">Jewelry</button>
+          </div>
+        </div>
+      </div>
 
-    // 2. Load saved click count
-    let count = Number(localStorage.getItem("clicks") || 0);
-    countEl.textContent = count;
+      <div id="product-grid" class="product-grid"></div>
+    </section>
 
-    // 3. Click counter handler
-    document.getElementById("click-btn").addEventListener("click", () => {
-      count += 1;
-      countEl.textContent = count;
-      localStorage.setItem("clicks", count);
-      statusEl.textContent = "Last interaction: " + new Date().toLocaleTimeString();
-    });
+    <section id="features" class="features container">
+      <div class="feature-card">
+        <h3>Fast Dispatch</h3>
+        <p>Orders ship within 24 hours with full tracking updates.</p>
+      </div>
+      <div class="feature-card">
+        <h3>2-Year Warranty</h3>
+        <p>Covers watch movements, hardware, and material defects.</p>
+      </div>
+      <div class="feature-card">
+        <h3>Easy 14-Day Returns</h3>
+        <p>Unworn items can be exchanged or returned hassle-free.</p>
+      </div>
+    </section>
+  </main>
 
-    // 4. Theme switcher handler
-    document.getElementById("theme-btn").addEventListener("click", () => {
-      body.classList.toggle("light");
-      const mode = body.classList.contains("light") ? "light" : "dark";
-      localStorage.setItem("theme", mode);
-    });
-  </script>
+  <footer class="footer">
+    <p>&copy; 2027 AURA Studio — Deployed via Git CI/CD Lab</p>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div id="cart-overlay" class="overlay hidden"></div>
+  <aside id="cart-drawer" class="cart-drawer hidden" aria-label="Shopping bag">
+    <div class="drawer-header">
+      <h3>Your Bag</h3>
+      <button id="cart-close" class="icon-btn" aria-label="Close bag">Close</button>
+    </div>
+    <div id="cart-items" class="cart-items"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cart-subtotal">₹0</strong>
+      </div>
+      <button id="checkout-btn" class="btn-primary full-width">Proceed to Checkout</button>
+      <p id="checkout-msg" class="checkout-msg"></p>
+    </div>
+  </aside>
+
+  <div id="toast" class="toast hidden">Added to bag</div>
+
+  <script src="app.js"></script>
 </body>
 </html>
